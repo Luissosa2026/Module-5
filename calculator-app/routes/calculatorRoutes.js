@@ -1,37 +1,25 @@
+const calculatorController = require('../controllers/calculatorController');
 const express = require('express');
 const router = express.Router();
 
-//Addition
+// Addition
 router.get('/add', (req, res) => {
-    let number1 = parseInt(req.query.num1);
-    let number2 = parseInt(req.query.num2);
-
-    res.status(200).json({result: number1 + number2});
+    calculatorController.addNumbers(req, res);
 });
 
-//Subtraction
+// Subtraction
 router.get('/subtract', (req, res) => {
-    let number1 = parseInt(req.query.num1);
-    let number2 = parseInt(req.query.num2);
-
-    res.status(200).json({result: number1 - number2});
+    calculatorController.subtractNumbers(req, res);
 });
 
-//Multiplication
+// Multiplication
 router.get('/multiply', (req, res) => {
-    let number1 = parseInt(req.query.num1);
-    let number2 = parseInt(req.query.num2);
-
-    res.status(200).json({result: number1 * number2});
+    calculatorController.multiplyNumbers(req, res);
 });
 
-//Division
+// Division
 router.get('/divide', (req, res) => {
-    let number1 = parseInt(req.query.num1);
-    let number2 = parseInt(req.query.num2);
-
-    res.status(200).json({result: number1 / number2});
+    calculatorController.divideNumbers(req, res);
 });
 
-module.exports = router; 
-
+module.exports = router;
