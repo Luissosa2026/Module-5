@@ -1,0 +1,102 @@
+
+{
+    "swagger": "2.0",
+    "info": {
+        "version": "1.0.0",
+        "title": "Calculator API",
+        "description": "Module 5 Calculator Application"
+    },
+    "host": "localhost:3000",
+    "basePath": "/",
+    "tags": [
+        {
+            "name": "Calculator",
+            "description": "Mathematical operations"
+        }
+    ],
+    "schemes": ["http"],
+    "produces": ["application/json"],
+    "paths": {
+        "/calculator/add": {
+            "get": {
+                "tags": ["Calculator"],
+                "summary": "Add two numbers",
+                "parameters": [
+                    {"$ref": "#/parameters/num1"},
+                    {"$ref": "#/parameters/num2"}
+                ],
+                "responses": {
+                    "200": {"$ref": "#/responses/Result"}
+                }
+            }
+        },
+        "/calculator/subtract": {
+            "get": {
+                "tags": ["Calculator"],
+                "summary": "Subtract two numbers",
+                "parameters": [
+                    {"$ref": "#/parameters/num1"},
+                    {"$ref": "#/parameters/num2"}
+                ],
+                "responses": {
+                    "200": {"$ref": "#/responses/Result"}
+                }
+            }
+        },
+        "/calculator/multiply": {
+            "get": {
+                "tags": ["Calculator"],
+                "summary": "Multiply two numbers",
+                "parameters": [
+                    {"$ref": "#/parameters/num1"},
+                    {"$ref": "#/parameters/num2"}
+                ],
+                "responses": {
+                    "200": {"$ref": "#/responses/Result"}
+                }
+            }
+        },
+        "/calculator/divide": {
+            "get": {
+                "tags": ["Calculator"],
+                "summary": "Divide two numbers",
+                "parameters": [
+                    {"$ref": "#/parameters/num1"},
+                    {"$ref": "#/parameters/num2"}
+                ],
+                "responses": {
+                    "200": {"$ref": "#/responses/Result"}
+                }
+            }
+        }
+    },
+    "parameters": {
+        "num1": {
+            "name": "num1",
+            "in": "query",
+            "description": "First number",
+            "required": true,
+            "type": "integer"
+        },
+        "num2": {
+            "name": "num2",
+            "in": "query",
+            "description": "Second number",
+            "required": true,
+            "type": "integer"
+        }
+    },
+    "responses": {
+        "Result": {
+            "description": "Calculation result",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "result": {
+                        "type": "number"
+                    }
+                }
+            }
+        }
+    }
+}
