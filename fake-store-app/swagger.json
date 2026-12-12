@@ -1,0 +1,43 @@
+
+{
+    "swagger": "2.0",
+    "info": {
+        "version": "1.0.0",
+        "title": "Fake Store API",
+        "description": "Module 5 Final Project"
+    },
+    "host": "localhost:3001",
+    "basePath": "/",
+    "schemes": ["http"],
+    "produces": ["application/json"],
+    "paths": {
+        "/products": {
+            "get": {
+                "tags": ["Products"],
+                "summary": "Retrieve all products",
+                "responses": {
+                    "200": {
+                        "description": "Successfully retrieved products",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {"type": "integer"},
+                                    "title": {"type": "string"},
+                                    "price": {"type": "number"},
+                                    "description": {"type": "string"},
+                                    "category": {"type": "string"},
+                                    "image": {"type": "string"}
+                                }
+                            }
+                        }
+                    },
+                    "502": {
+                        "description": "Failed to fetch products"
+                    }
+                }
+            }
+        }
+    }
+}
